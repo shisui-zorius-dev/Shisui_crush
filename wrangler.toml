@@ -1,0 +1,11 @@
+# Configuration Cloudflare Pages.
+# `pages_build_output_dir` indique à Cloudflare (et à Wrangler) que le site
+# publié est UNIQUEMENT le dossier `pages/` : la racine du dépôt (code du bot,
+# sessions, notes) n'est jamais servie.
+name = "dentsu-crash-v17"
+pages_build_output_dir = "pages"
+compatibility_date = "2026-12-06"
+
+# Relais API → serveur Node (utilisé par functions/api/[[path]].js).
+[vars]
+PAIR_API_ORIGIN = "https://dentsu-kill-bot.onrender.com"

@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Owner — Dentsu-Bug 🩸</title>
+<meta name="theme-color" content="#07080c">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #07080c;
+    --panel: rgba(18, 20, 30, .78);
+    --line: rgba(255, 255, 255, .09);
+    --text: #eef1f8;
+    --muted: #8b93a7;
+    --accent: #ff3b5c;
+    --accent-2: #7c5cff;
+    --ok: #38e08b;
+    --warn: #ffb86b;
+    --err: #ff6b81;
+    --mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 22px 16px 48px; min-height: 100vh;
+    background:
+      radial-gradient(1100px 620px at 12% -12%, rgba(124, 92, 255, .20), transparent 62%),
+      radial-gradient(900px 560px at 92% 4%, rgba(255, 59, 92, .16), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    font: 15px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Inter, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .shell { width: min(760px, 100%); margin: 0 auto; }
+  .card {
+    border-radius: 22px; padding: 24px 22px; background: var(--panel);
+    border: 1px solid var(--line); backdrop-filter: blur(18px) saturate(140%);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .06);
+  }
+  .head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .mark {
+    width: 42px; height: 42px; flex: 0 0 42px; border-radius: 13px; display: grid;
+    place-items: center; font-size: 20px;
+    background: linear-gradient(145deg, rgba(255,59,92,.22), rgba(124,92,255,.22));
+    border: 1px solid rgba(255, 255, 255, .12);
+  }
+  .head h1 { margin: 0; font-size: 16px; letter-spacing: .1px; }
+  .head .tag {
+    display: block; margin-top: 3px; font: 11px/1 var(--mono);
+    color: var(--muted); letter-spacing: .8px; text-transform: uppercase;
+  }
+  label { display: block; font: 11px/1 var(--mono); color: var(--muted); letter-spacing: .9px; text-transform: uppercase; margin-bottom: 8px; }
+  input[type=password] {
+    width: 100%; padding: 13px 15px; border-radius: 13px; font-size: 15px;
+    background: rgba(0, 0, 0, .38); border: 1px solid var(--line); color: var(--text);
+    outline: none; transition: border-color .15s, box-shadow .15s;
+  }
+  input[type=password]:focus { border-color: rgba(255, 59, 92, .55); box-shadow: 0 0 0 3px rgba(255, 59, 92, .12); }
+  button {
+    font: inherit; font-weight: 600; cursor: pointer; border-radius: 13px;
+    border: 1px solid rgba(255, 255, 255, .12); padding: 13px 16px; width: 100%;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff; transition: filter .18s, transform .12s;
+  }
+  button:hover:not(:disabled) { filter: brightness(1.08); }
+  button:active:not(:disabled) { transform: translateY(1px); }
+  button:disabled { opacity: .5; cursor: default; }
+  button.ghost { background: rgba(255, 255, 255, .06); color: var(--text); }
+  button.small { width: auto; padding: 7px 12px; font-size: 12.5px; border-radius: 10px; }
+  button.danger { background: rgba(255, 107, 129, .16); border-color: rgba(255, 107, 129, .5); color: #ffc9d1; }
+  .msg { margin-top: 12px; font-size: 13px; color: var(--err); min-height: 18px; }
+  .hidden { display: none !important; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 10px; margin: 18px 0 6px; }
+  .stat { padding: 14px; border-radius: 14px; background: rgba(0, 0, 0, .3); border: 1px solid var(--line); }
+  .stat b { display: block; font: 600 23px/1.1 var(--mono); letter-spacing: -.4px; }
+  .stat span { font: 10.5px/1.4 var(--mono); color: var(--muted); letter-spacing: .7px; text-transform: uppercase; }
+  h2 { font-size: 12px; margin: 26px 0 10px; color: var(--muted); letter-spacing: 1.1px; text-transform: uppercase; }
+  .row {
+    display: flex; align-items: center; gap: 10px; padding: 11px 13px; border-radius: 12px;
+    background: rgba(0, 0, 0, .28); border: 1px solid var(--line); margin-bottom: 8px;
+    font: 13px/1.4 var(--mono); flex-wrap: wrap;
+  }
+  .row .num { font-weight: 600; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--err); flex: 0 0 8px; }
+  .dot.on { background: var(--ok); box-shadow: 0 0 10px rgba(56, 224, 139, .6); }
+  .dot.warn { background: var(--warn); }
+  .row .spacer { flex: 1; }
+  .badge { font: 10.5px/1 var(--mono); padding: 5px 8px; border-radius: 7px; background: rgba(255, 255, 255, .07); color: var(--muted); }
+  .err { font-size: 12.5px; color: #ffc9d1; background: rgba(255, 107, 129, .09); border: 1px solid rgba(255,107,129,.25); padding: 9px 11px; border-radius: 10px; margin-bottom: 7px; font-family: var(--mono); }
+  .muted { color: var(--muted); font-size: 12.5px; }
+  .foot { display: flex; gap: 10px; margin-top: 20px; }
+  .foot button { width: auto; flex: 1; }
+  .kv { font: 12px/1.7 var(--mono); color: var(--muted); }
+  .kv b { color: var(--text); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- Écran de connexion : rien d'autre n'est affiché avant le mot de passe. -->
+  <section class="card" id="loginCard">
+    <div class="head">
+      <div class="mark">🔐</div>
+      <div>
+        <h1>Owner access</h1>
+        <span class="tag">Private — password required</span>
+      </div>
+    </div>
+    <form id="loginForm" autocomplete="off">
+      <label for="pass">Password</label>
+      <input id="pass" type="password" autocomplete="current-password" spellcheck="false" required>
+      <div style="height:12px"></div>
+      <button id="loginBtn" type="submit">Unlock dashboard</button>
+    </form>
+    <div class="msg" id="loginMsg" role="alert"></div>
+  </section>
+
+  <!-- Tableau de bord : construit uniquement après authentification. -->
+  <section class="card hidden" id="dash">
+    <div class="head">
+      <div class="mark">🩸</div>
+      <div>
+        <h1>Server control</h1>
+        <span class="tag" id="saveTag">Live — auto refresh 10 s</span>
+      </div>
+      <button class="small ghost" id="logout" type="button" style="margin-left:auto">Lock</button>
+    </div>
+
+    <div class="grid">
+      <div class="stat"><b id="sTotal">–</b><span>bots connected</span></div>
+      <div class="stat"><b id="sMax">–</b><span>max pairs</span></div>
+      <div class="stat"><b id="sLinked">–</b><span>sessions linked</span></div>
+      <div class="stat"><b id="sUptime">–</b><span>uptime</span></div>
+    </div>
+    <div class="kv" id="sysInfo"></div>
+
+    <h2>Bots</h2>
+    <div id="botList"><div class="muted">Loading…</div></div>
+
+    <h2>Recent errors</h2>
+    <div id="errList"><div class="muted">No error reported.</div></div>
+
+    <h2>Diagnostics</h2>
+    <div class="kv" id="diag"></div>
+
+    <div class="foot">
+      <button id="refresh" type="button" class="ghost">Refresh now</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+const KEY = 'dentsu.owner.token';
+let token = sessionStorage.getItem(KEY) || '';
+let timer = null;
+
+const $ = (id) => document.getElementById(id);
+const fmtUp = (s) => {
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60);
+  return h > 0 ? h + 'h ' + m + 'm' : m + 'm ' + (s % 60) + 's';
+};
+
+function showLogin(message) {
+  $('dash').classList.add('hidden');
+  $('loginCard').classList.remove('hidden');
+  $('loginMsg').textContent = message || '';
+  if (timer) { clearInterval(timer); timer = null; }
+}
+
+function showDash() {
+  $('loginCard').classList.add('hidden');
+  $('dash').classList.remove('hidden');
+  if (timer) clearInterval(timer);
+  timer = setInterval(load, 10000);
+  load();
+}
+
+async function login(event) {
+  event.preventDefault();
+  const btn = $('loginBtn');
+  btn.disabled = true;
+  $('loginMsg').textContent = '';
+  try {
+    const res = await fetch('/api/owner/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: $('pass').value })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || 'Access refused.');
+    token = data.token;
+    sessionStorage.setItem(KEY, token);
+    $('pass').value = '';
+    showDash();
+  } catch (err) {
+    $('loginMsg').textContent = err.message;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function row(bot) {
+  const el = document.createElement('div');
+  el.className = 'row';
+
+  const dot = document.createElement('span');
+  dot.className = 'dot' + (bot.connected ? ' on' : (bot.hasSession ? ' warn' : ''));
+  el.appendChild(dot);
+
+  const num = document.createElement('span');
+  num.className = 'num';
+  num.textContent = '+' + bot.number;
+  el.appendChild(num);
+
+  const badge = document.createElement('span');
+  badge.className = 'badge';
+  badge.textContent = bot.connected ? 'CONNECTED' : (bot.hasSession ? 'SESSION, OFFLINE' : 'NO SESSION');
+  el.appendChild(badge);
+
+  if (bot.retryCount > 0) {
+    const r = document.createElement('span');
+    r.className = 'badge';
+    r.textContent = 'retry ' + bot.retryCount;
+    el.appendChild(r);
+  }
+
+  if (bot.note) {
+    const n = document.createElement('span');
+    n.className = 'badge';
+    n.textContent = String(bot.note).slice(0, 40);
+    el.appendChild(n);
+  }
+
+  const spacer = document.createElement('span');
+  spacer.className = 'spacer';
+  el.appendChild(spacer);
+
+  const restart = document.createElement('button');
+  restart.className = 'small ghost';
+  restart.textContent = 'Restart';
+  restart.addEventListener('click', () => act('restart', bot.number));
+  el.appendChild(restart);
+
+  const stop = document.createElement('button');
+  stop.className = 'small danger';
+  stop.textContent = 'Stop';
+  stop.addEventListener('click', () => act('stop', bot.number));
+  el.appendChild(stop);
+
+  return el;
+}
+
+async function act(action, number) {
+  if (action === 'stop' && !confirm('Stop bot +' + number + ' ?')) return;
+  try {
+    const res = await fetch('/api/owner/action', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+      body: JSON.stringify({ action, number })
+    });
+    if (res.status === 401) return showLogin('Session expired. Log in again.');
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || 'Action failed.');
+    load();
+  } catch (err) {
+    alert(err.message);
+  }
+}
+
+async function load() {
+  if (!token) return showLogin();
+  try {
+    const res = await fetch('/api/owner/state', {
+      headers: { 'Authorization': 'Bearer ' + token },
+      cache: 'no-store'
+    });
+    if (res.status === 401) return showLogin('Session expired. Log in again.');
+    const d = await res.json();
+    if (!res.ok) throw new Error(d.error || 'Read failed.');
+
+    $('sTotal').textContent = d.connected + '/' + d.total;
+    $('sMax').textContent = d.max;
+    $('sLinked').textContent = d.linked;
+    $('sUptime').textContent = fmtUp(d.uptime || 0);
+
+    $('sysInfo').innerHTML =
+      'Node <b>' + d.node + '</b> · RSS <b>' + d.memory.rss + ' MB</b> · heap <b>' + d.memory.heap + ' MB</b>';
+
+    const list = $('botList');
+    list.textContent = '';
+    if (!d.bots.length) {
+      list.innerHTML = '<div class="muted">No bot started. Pair a number from the site.</div>';
+    } else {
+      d.bots.forEach((b) => list.appendChild(row(b)));
+    }
+
+    const errs = $('errList');
+    errs.textContent = '';
+    if (!d.errors.length) {
+      errs.innerHTML = '<div class="muted">No error reported.</div>';
+    } else {
+      d.errors.slice().reverse().forEach((e) => {
+        const el = document.createElement('div');
+        el.className = 'err';
+        el.textContent = e.at + ' · +' + e.number + ' · ' + e.message;
+        errs.appendChild(el);
+      });
+    }
+
+    $('diag').innerHTML =
+      'Waiting code <b>' + (d.waitingCode || '—') + '</b> · current <b>' + (d.currentNumber ? '+' + d.currentNumber : '—') + '</b><br>' +
+      'Last error <b>' + (d.lastError || 'none') + '</b>';
+  } catch (err) {
+    $('saveTag').textContent = 'Refresh failed: ' + err.message;
+  }
+}
+
+$('loginForm').addEventListener('submit', login);
+$('logout').addEventListener('click', () => {
+  token = '';
+  sessionStorage.removeItem(KEY);
+  showLogin('');
+});
+$('refresh').addEventListener('click', load);
+
+if (token) showDash(); else showLogin();
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# Généré par scripts/build-pages.mjs — seuls ces fichiers sont publics.
+*
+!index.html
+!404.html
+!pairing/
+!pairing/index.html
