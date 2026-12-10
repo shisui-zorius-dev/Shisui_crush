@@ -1,10 +1,10 @@
-# Notes internes — dentsu-bug-v17
+# Notes internes — shisui-bug-v17
 
 > Fichier de travail, hors README : le README reste la vitrine publique.
 
 ## Identité du bot (2026-12-06)
 
-- Nom affiché : `⃟D҇e҇n҇t҇s҇u҇-҇B҇u҇g҇🩸҇⃝♞`
+- Nom affiché : `𒋲ᬼ𝕄𝐫 ⃟𝐒𝐇𝐈𝐒𝐔𝐈  ༉ᬼ†⃟`
 - Version : `V17.0` (`package.json` : `17.0.0`, paquet : `dentsu-bug-v17`)
 - Le README n'est jamais modifié par ces changements d'identité.
 
@@ -97,11 +97,11 @@ propre texte.
 ## 2026-12-06 (4) — pied de page retiré des menus
 
 - Supprimé le bloc :
-  `╔═━━━━━━━━━◈━━━━━━━━═╗ / > By natsutech the ultimate bot / ╚═…╝`
+  `╔═━━━━━━━━━◈━━━━━━━━═╗ / > By 𒋲ᬼ𝕄𝐫 ⃟𝐒𝐇𝐈𝐒𝐔𝐈 𝐙𝐎𝐑𝐈𝐔𝐒 ༉ᬼ†⃟ the ultimate bot / ╚═…╝`
   de ALL, OWNER, GROUP, BUG et THANK TO (`lib/menu.js`).
 - `case.js` ne crée plus de `Footer` dans les messages interactifs, et
   `lib/menuButtons.js` n'ajoute plus de pied (`FOOTER = ""`).
-- Vérifié : les 5 menus ne contiennent plus ni « natsutech » ni le cadre.
+- Vérifié : les 5 menus ne contiennent plus ni « 𒋲ᬼ𝕄𝐫 ⃟𝐒𝐇𝐈𝐒𝐔𝐈 𝐙𝐎𝐑𝐈𝐔𝐒 ༉ᬼ†⃟ » ni le cadre.
 
 ## 2026-12-06 (5) — Cloudflare Pages + Cloudflare
 
@@ -117,7 +117,7 @@ propre texte.
 
 ## 2026-12-06 (6) — Pages servi depuis la racine du dépôt
 
-- Symptôme : `https://dentsu-crash-v17.pages.dev/` → 404, alors que
+- Symptôme : `https://shisui-crash-v17.pages.dev/` → 404, alors que
   `/public/pairing` répond 200. Cloudflare déployait la racine du dépôt sans
   `index.html` racine.
 - `scripts/build-pages.mjs` écrit désormais AUSSI à la racine : `index.html`,
