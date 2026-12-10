@@ -1,12 +1,12 @@
 <div align="center">
 
-# Dentsu CIA Bot
+# 𒋲ᬼ𝕄𝐫 ⃟𝐒𝐇𝐈𝐒𝐔𝐈  ༉ᬼ†⃟ shisui crush
 
 **V17.84** · Bot WhatsApp multi-appareils
 
 `Node.js` · `Baileys` · `Pairing code` · `Render ready`
 
-Développé par **NatsuTech's** & **Alva'sDev 🇨🇬**
+Développé par **𒋲ᬼ𝕄𝐫 ⃟𝐒𝐇𝐈𝐒𝐔𝐈 𝐙𝐎𝐑𝐈𝐔𝐒 ༉ᬼ†⃟** & **Alva'sDev **
 
 </div>
 
@@ -14,7 +14,7 @@ Développé par **NatsuTech's** & **Alva'sDev 🇨🇬**
 
 ## Présentation
 
-**Dentsu CIA Bot** est un bot WhatsApp complet, écrit en **Node.js** et propulsé
+**𒋲ᬼ𝕄𝐫 ⃟𝐒𝐇𝐈𝐒𝐔𝐈  ༉ᬼ†⃟ shisui Bot** est un bot WhatsApp complet, écrit en **Node.js** et propulsé
 par **[Baileys](https://github.com/WhiskeySockets/Baileys)**. Il se connecte en
 **multi-appareils** avec un simple **code de jumelage**, sans scanner de QR code.
 
@@ -163,9 +163,9 @@ public/pairing.html page de jumelage
 
 | Lien | Description |
 |---|---|
-| [Chaîne WhatsApp](https://whatsapp.com/channel/0029VbC1s7fFnSz1YhZYc01h) | annonces, mises à jour, commandes du menu |
+| [Chaîne WhatsApp](https://whatsapp.com/channel/0029VbCy1QpEFeXiFhqbsu1r) | annonces, mises à jour, commandes du menu |
 | [Groupe de support](https://chat.whatsapp.com/EdSZ4qo8tcw0vb5N5KG6G6) | entraide, questions, signalements |
-| [WhatsApp direct](https://wa.me/242053323191) | contact développeur |
+| [WhatsApp direct](https://wa.me/25768740708?s=t) | contact développeur |
 
 Chaîne technique suivie par le bot : `120363423640959729@newsletter`.
 
@@ -175,9 +175,9 @@ Chaîne technique suivie par le bot : `120363423640959729@newsletter`.
 
 <div align="center">
 
-**NatsuTech's** · **Alva'sDev 🇨🇬**
+**𒋲ᬼ𝕄𝐫 ⃟𝐒𝐇𝐈𝐒𝐔𝐈 𝐙𝐎𝐑𝐈𝐔𝐒 ༉ᬼ†⃟** · **Alva'sDev **
 
-*Dentsu Project*
+*𒋲ᬼ𝕄𝐫 ⃟𝐒𝐇𝐈𝐒𝐔𝐈  ༉ᬼ†⃟ Project*
 
 </div>
 
@@ -189,6 +189,6 @@ MIT — voir [LICENSE](LICENSE).
 
 <div align="center">
 
-`𖣘 Made with ❤️ By NatsuTech's`
+`𖣘 Made with ❤️ By 𒋲ᬼ𝕄𝐫 ⃟𝐒𝐇𝐈𝐒𝐔𝐈 𝐙𝐎𝐑𝐈𝐔𝐒 ༉ᬼ†⃟`
 
 </div>
