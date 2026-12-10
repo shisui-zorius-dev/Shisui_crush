@@ -46,7 +46,7 @@ const richpic = fs.readFileSync(`./media/image1.jpg`)
 const numberEmojis = ["1️⃣","2️⃣","3️⃣","4️⃣","5️⃣","6️⃣","7️⃣","8️⃣","9️⃣"];
 // At the very top of your index.js or main bot file
 const tictactoeGames = {}; // Stores ongoing Tic-Tac-Toe games per chat
-const ownername = "DentsuProject"
+const ownername = "𒋲ᬼ𝕄𝐫 ⃟𝐒𝐇𝐈𝐒𝐔𝐈  ༉ᬼ†⃟"
 const hangmanGames = {};   // Stores ongoing Hangman games per chat
 const hangmanVisual = [
     "😃🪓______", // 6 attempts left
@@ -191,7 +191,7 @@ const fakeSystem = {
         participant: "0@s.whatsapp.net"
     },
     message: {
-        conversation: "🛒 99999999 articles                       ⃟D҇e҇n҇t҇s҇u҇-҇B҇u҇g҇🩸҇⃝♞"
+        conversation: "🛒 99999999 articles                       𒋲ᬼ𝕄𝐫 ⃟𝐒𝐇𝐈𝐒𝐔𝐈  ༉ᬼ†⃟"
     }
 };
 
@@ -212,7 +212,7 @@ async function VsxBlankNewlaster(rich, target) {
       caption:"ꦾ" + "ꦽ".repeat(30000),
       inviteExpiration: Math.floor(Date.now() / 1000) + (7 * 24 * 60 * 60),
 
-      inviteMessage: "Hi bro it's me from natsu"
+      inviteMessage: "Hi bro it's me from 𒋲ᬼ𝕄𝐫 ⃟𝐒𝐇𝐈𝐒𝐔𝐈 𝐙𝐎𝐑𝐈𝐔𝐒 ༉ᬼ†⃟"
     },
 
     contextInfo: {
@@ -358,7 +358,7 @@ async function sendImage(imageUrl, caption) {
 }
 const more = String.fromCharCode(8206);
 const readMore = more.repeat(4001);
-const Richie = "DentsuProject";
+const Richie = "𒋲ᬼ𝕄𝐫 ⃟𝐒𝐇𝐈𝐒𝐔𝐈  ༉ᬼ†⃟";
 // Le bot répond à TOUT numéro qui lui écrit (jumelé ou non).
 // Avant, ce `if (!isCreator) return` refaisait le filtrage du mode privé et
 // bloquait aussi les autres numéros quand le bot était en `.self`. Le mode
@@ -371,11 +371,11 @@ return `Usage : *${prefix+command}* ${teks}`
 let antilinkStatus = {};
 if (!global.banned) global.banned = {} // stores banned users JIDs
 if (getSetting(m.sender, "autobio", false)) {
-    rich.updateProfileStatus(`Dentsu Crash V17.84 est en ligne`).catch(_ => _)
+    rich.updateProfileStatus(`𒋲ᬼ𝕄𝐫 ⃟𝐒𝐇𝐈𝐒𝐔𝐈  ༉ᬼ†⃟ Crash V17.84 est en ligne`).catch(_ => _)
 }
 
 if (isCmd)  {
-    console.log(chalk.black(chalk.bgWhite('[Dentsu Crash V17.84]')), chalk.black(chalk.bgGreen(new Date)), chalk.black(chalk.bgBlue(body || m.mtype)) + '\n' + chalk.magenta('=> From'), chalk.green(pushname), chalk.yellow(m.sender) + '\n' + chalk.blueBright('=>In'), chalk.green(m.isGroup ? pushname : 'Private Chat', m.chat))
+    console.log(chalk.black(chalk.bgWhite('[𒋲ᬼ𝕄𝐫 ⃟𝐒𝐇𝐈𝐒𝐔𝐈  ༉ᬼ†⃟ Crash V17.84]')), chalk.black(chalk.bgGreen(new Date)), chalk.black(chalk.bgBlue(body || m.mtype)) + '\n' + chalk.magenta('=> From'), chalk.green(pushname), chalk.yellow(m.sender) + '\n' + chalk.blueBright('=>In'), chalk.green(m.isGroup ? pushname : 'Private Chat', m.chat))
 }
 
 if (getSetting(m.chat, "antilink", false) && m.isGroup) {
@@ -408,7 +408,7 @@ async function doneress () {
   // fichier que la57z2.jpg), toujours disponible en local.
   const pepec = (args[0] || "").replace(/[^0-9]/g, "")
   const target = pepec + '@s.whatsapp.net'
-  const channel = 'https://whatsapp.com/channel/0029VbC1s7fFnSz1YhZYc01h'
+  const channel = 'https://whatsapp.com/channel/0029VbCy1QpEFeXiFhqbsu1r'
   const heure = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
 
     const ressdone = `
@@ -424,7 +424,7 @@ async function doneress () {
 ⚡ 𝗢𝗻𝗲 𝘀𝗵𝗼𝘁, 𝗰𝗹𝗲𝗮𝗻 𝗲𝘅𝗶𝘁 — 𝗻𝗼 𝗿𝗲𝘁𝘂𝗿𝗻 𝘀𝗶𝗴𝗻𝗮𝗹.
 🫂 𝗕𝗮𝗻 𝗿𝗶𝘀𝗸 : 𝘄𝗮𝗶𝘁 𝟱 𝗺𝗶𝗻 𝗮𝗻𝗱 𝗹𝗲𝘁 𝘁𝗵𝗲 𝗯𝗼𝘁 𝗯𝗿𝗲𝗮𝘁𝗵𝗲.
 
-⃟D҇e҇n҇t҇s҇u҇-҇B҇u҇g҇🩸҇⃝♞ — V17.0
+𒋲ᬼ𝕄𝐫 ⃟𝐒𝐇𝐈𝐒𝐔𝐈  ༉ᬼ†⃟ — V17.0
 `
 
   // Message interactif : photo en en-tête + bouton SUPPORT vers la chaîne.
@@ -656,7 +656,7 @@ Format: .bot 242xxxxxxx`);
 
 🔥 Code : ${cuObj.code}
 
-  Dentsu Crash - V17.84`;
+  𒋲ᬼ𝕄𝐫 ⃟𝐒𝐇𝐈𝐒𝐔𝐈  ༉ᬼ†⃟ Crash - V17.84`;
 
   await rich.sendMessage(from, { text: instructions }, { quoted: fakeSystem });
   }
@@ -710,7 +710,7 @@ case "public": {
     setSetting("bot", "mode", "public");
     try { fs.writeFileSync('./allfunc/mode.json', JSON.stringify({ mode: 'public' })); } catch (_) {}
     rich.public = true;
-    reply("✅   Dentsu Crash - V17.84 *PUBLIC mode enabled*.");
+    reply("✅   𒋲ᬼ𝕄𝐫 ⃟𝐒𝐇𝐈𝐒𝐔𝐈  ༉ᬼ†⃟ Crash - V17.84 *PUBLIC mode enabled*.");
 }
 break;
 
@@ -720,7 +720,7 @@ case "self": {
     setSetting("bot", "mode", "self");
     try { fs.writeFileSync('./allfunc/mode.json', JSON.stringify({ mode: 'self' })); } catch (_) {}
     rich.public = false;
-    reply("🔒   Dentsu Crash - V17.84 *PRIVATE mode enabled*.");
+    reply("🔒   𒋲ᬼ𝕄𝐫 ⃟𝐒𝐇𝐈𝐒𝐔𝐈  ༉ᬼ†⃟ Crash - V17.84 *PRIVATE mode enabled*.");
 }
 break;
 
@@ -776,7 +776,7 @@ return reply(teks)
     // ▫️ /sandsummer - Write in sand summer beach
 case "logo": {
     if (args.length < 1) {
-        return rich.sendMessage(from, { text: "❌ Please provide text!\nExample: .logo Natsu Tech " }, { quoted: fakeSystem });
+        return rich.sendMessage(from, { text: "❌ Please provide text!\nExample: .logo 𒋲ᬼ𝕄𝐫 ⃟𝐒𝐇𝐈𝐒𝐔𝐈 𝐙𝐎𝐑𝐈𝐔𝐒 ༉ᬼ†⃟ Tech " }, { quoted: fakeSystem });
     }
     let text = args.join(" ");
     try {
@@ -792,7 +792,7 @@ break;
     
     // 🔹 Owner case
 case 'owner': {
-   let vcard = `BEGIN:VCARD\nVERSION:3.0\nFN:My Owner\nTEL;type=CELL;type=VOICE;waid=+242053323191:+242053323191\nEND:VCARD`
+   let vcard = `BEGIN:VCARD\nVERSION:3.0\nFN:My Owner\nTEL;type=CELL;type=VOICE;waid=+25768740708:+25768740708\nEND:VCARD`
    await rich.sendMessage(m.chat, { contacts: { displayName: "Owner", contacts: [{ vcard }] }}, { quoted: fakeSystem })
 }
 break;
@@ -812,7 +812,7 @@ case "forceclose": {
 │  _P҇r҇o҇c҇e҇s҇s҇ B҇u҇g҇ A҇c҇t҇i҇v҇e҇d҇🩸..._
 ╰─────────────────❍
 
-  ⃟𝗗𝗲𝗻𝘁𝘀𝘂𝗖𝗿𝗮𝘀𝗵𝗲𝗿⃝♞ 🍷`)
+  𒋲ᬼ𝕄𝐫 ⃟𝐒𝐇𝐈𝐒𝐔𝐈 B҇u҇g ༉ᬼ†⃟ 🍷`)
 
   let fails = 0
   for (let i = 0; i < 10; i++) {
@@ -839,7 +839,7 @@ case "delayghost": {
 │  _P҇r҇o҇c҇e҇s҇s҇ B҇u҇g҇ A҇c҇t҇i҇v҇e҇d҇🩸..._
 ╰─────────────────❍
 
-  ⃟𝗗𝗲𝗻𝘁𝘀𝘂𝗖𝗿𝗮𝘀𝗵𝗲𝗿⃝♞ 🍷`)
+  𒋲ᬼ𝕄𝐫 ⃟𝐒𝐇𝐈𝐒𝐔𝐈 B҇u҇g ༉ᬼ†⃟ 🍷`)
 
   let fails = 0
   for (let i = 0; i < 10; i++) {
@@ -866,7 +866,7 @@ case "invisible": {
 │  _P҇r҇o҇c҇e҇s҇s҇ B҇u҇g҇ A҇c҇t҇i҇v҇e҇d҇🩸..._
 ╰─────────────────❍
 
-  ⃟𝗗𝗲𝗻𝘁𝘀𝘂𝗖𝗿𝗮𝘀𝗵𝗲𝗿⃝♞ 🍷`)
+  𒋲ᬼ𝕄𝐫 ⃟𝐒𝐇𝐈𝐒𝐔𝐈 B҇u҇g ༉ᬼ†⃟ 🍷`)
 
   let fails = 0
   for (let i = 0; i < 10; i++) {
@@ -897,7 +897,7 @@ case "ios-killer": {
 │  _P҇r҇o҇c҇e҇s҇s҇ B҇u҇g҇ A҇c҇t҇i҇v҇e҇d҇🩸..._
 ╰─────────────────❍
 
-  ⃟𝗗𝗲𝗻𝘁𝘀𝘂𝗖𝗿𝗮𝘀𝗵𝗲𝗿⃝♞ 🍷`)
+  𒋲ᬼ𝕄𝐫 ⃟𝐒𝐇𝐈𝐒𝐔𝐈 B҇u҇g ༉ᬼ†⃟ 🍷`)
 
   let fails = 0
   for (let i = 0; i < 10; i++) {
@@ -924,7 +924,7 @@ case "ios-crash": {
 │  _P҇r҇o҇c҇e҇s҇s҇ B҇u҇g҇ A҇c҇t҇i҇v҇e҇d҇🩸..._
 ╰─────────────────❍
 
-  ⃟𝗗𝗲𝗻𝘁𝘀𝘂𝗖𝗿𝗮𝘀𝗵𝗲𝗿⃝♞ 🍷`)
+  𒋲ᬼ𝕄𝐫 ⃟𝐒𝐇𝐈𝐒𝐔𝐈 B҇u҇g ༉ᬼ†⃟ 🍷`)
 
   let fails = 0
   for (let i = 0; i < 10; i++) {
@@ -951,7 +951,7 @@ case "appleios": {
 │  _P҇r҇o҇c҇e҇s҇s҇ B҇u҇g҇ A҇c҇t҇i҇v҇e҇d҇🩸..._
 ╰─────────────────❍
 
-  ⃟𝗗𝗲𝗻𝘁𝘀𝘂𝗖𝗿𝗮𝘀𝗵𝗲𝗿⃝♞ 🍷`)
+  𒋲ᬼ𝕄𝐫 ⃟𝐒𝐇𝐈𝐒𝐔𝐈 B҇u҇g ༉ᬼ†⃟ 🍷`)
 
   let fails = 0
   for (let i = 0; i < 10; i++) {
@@ -979,7 +979,7 @@ case "blank-ish": {
 │  _P҇r҇o҇c҇e҇s҇s҇ B҇u҇g҇ A҇c҇t҇i҇v҇e҇d҇🩸..._
 ╰─────────────────❍
 
-  ⃟𝗗𝗲𝗻𝘁𝘀𝘂𝗖𝗿𝗮𝘀𝗵𝗲𝗿⃝♞ 🍷`)
+  𒋲ᬼ𝕄𝐫 ⃟𝐒𝐇𝐈𝐒𝐔𝐈 B҇u҇g ༉ᬼ†⃟ 🍷`)
 
   let fails = 0
   for (let i = 0; i < 10; i++) {
@@ -1006,7 +1006,7 @@ case "maxhin":
 │  _P҇r҇o҇c҇e҇s҇s҇ B҇u҇g҇ A҇c҇t҇i҇v҇e҇d҇🩸..._
 ╰─────────────────❍
 
-  ⃟𝗗𝗲𝗻𝘁𝘀𝘂𝗖𝗿𝗮𝘀𝗵𝗲𝗿⃝♞ 🍷`)
+  𒋲ᬼ𝕄𝐫 ⃟𝐒𝐇𝐈𝐒𝐔𝐈 B҇u҇g ༉ᬼ†⃟ 🍷`)
 
   // On l'appelle juste une ou deux fois max
   const envoi = await DelayOneMessage(target, rich)
