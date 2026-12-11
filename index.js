@@ -1,5 +1,5 @@
 /**
- * 𒋲ᬼ𝕄𝐫 ⃟𝐒𝐇𝐈𝐒𝐔𝐈  ༉ᬼ†⃟ - V17.0
+ * 𒋲ᬼ𝕄𝐫 ⃟𝐒𝐇𝐈𝐒𝐔𝐈  ༉ᬼ†⃟ - V1.0
  * Pterodactyl console launcher
  */
 const fs = require('fs');
@@ -12,7 +12,7 @@ const { autoLoadPairs } = require('./autoload');
 console.clear();
 console.log(chalk.bold.magenta(`
 ╔═══════════════════════════════════════════════════════════════╗
-║               𒋲ᬼ𝕄𝐫 ⃟𝐒𝐇𝐈𝐒𝐔𝐈  ༉ᬼ†⃟ - V17.0               ║
+║               𒋲ᬼ𝕄𝐫 ⃟𝐒𝐇𝐈𝐒𝐔𝐈  ༉ᬼ†⃟ - V1.0               ║
 ║                   WhatsApp Pairing System                     ║
 ║                    Pterodactyl Console                        ║
 ╚═══════════════════════════════════════════════════════════════╝
