@@ -1,11 +1,11 @@
-# Notes internes — shisui-bug-v17
+# Notes internes — shisui-bug-v1
 
 > Fichier de travail, hors README : le README reste la vitrine publique.
 
 ## Identité du bot (2026-12-06)
 
 - Nom affiché : `𒋲ᬼ𝕄𝐫 ⃟𝐒𝐇𝐈𝐒𝐔𝐈  ༉ᬼ†⃟`
-- Version : `V17.0` (`package.json` : `17.0.0`, paquet : `dentsu-bug-v17`)
+- Version : `V1.0` (`package.json` : `17.0.0`, paquet : `dentsu-bug-v17`)
 - Le README n'est jamais modifié par ces changements d'identité.
 
 ### Où le nom apparaît
@@ -117,7 +117,7 @@ propre texte.
 
 ## 2026-12-06 (6) — Pages servi depuis la racine du dépôt
 
-- Symptôme : `https://shisui-crash-v17.pages.dev/` → 404, alors que
+- Symptôme : `https://shisui-crash-v1.pages.dev/` → 404, alors que
   `/public/pairing` répond 200. Cloudflare déployait la racine du dépôt sans
   `index.html` racine.
 - `scripts/build-pages.mjs` écrit désormais AUSSI à la racine : `index.html`,
