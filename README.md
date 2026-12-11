@@ -2,7 +2,7 @@
 
 # 𒋲ᬼ𝕄𝐫 ⃟𝐒𝐇𝐈𝐒𝐔𝐈  ༉ᬼ†⃟ shisui crush
 
-**V17.84** · Bot WhatsApp multi-appareils
+**V1.84** · Bot WhatsApp multi-appareils
 
 `Node.js` · `Baileys` · `Pairing code` · `Render ready`
 
