@@ -1,7 +1,7 @@
 {
-  "name": "dentsu-bug-v17",
+  "name": "shisui-bug-v1",
   "version": "17.0.0",
-  "description": "⃟D҇e҇n҇t҇s҇u҇-҇B҇u҇g҇🩸҇⃝♞ - V17.0 WhatsApp bot",
+  "description": "⃟shisui-҇B҇u҇g҇🩸҇⃝♞ - V1.0 WhatsApp bot",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
