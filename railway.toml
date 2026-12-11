@@ -1,0 +1,19 @@
+# Configuration Railway — https://docs.railway.com/reference/config-as-code
+#
+# Railway construit l'image avec le Dockerfile du dépôt (Node 20 + ffmpeg),
+# puis vérifie que le service répond sur /healthz avant de le mettre en ligne.
+# Le port est fourni par Railway via la variable PORT ; server.js l'écoute
+# déjà sur 0.0.0.0.
+
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+healthcheckPath = "/healthz"
+healthcheckTimeout = 120
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 10
+# Un seul bot par service : deux instances se disputeraient la même session
+# WhatsApp et se déconnecteraient mutuellement.
+numReplicas = 1

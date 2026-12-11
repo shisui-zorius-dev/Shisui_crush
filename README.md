@@ -134,7 +134,8 @@ node server.js
 
 - Sur **Render** : New → Web Service → choisis le dépôt, Render détecte le
   `Dockerfile`. Monte un disque sur `/var/data` et ajoute `DATA_DIR=/var/data`.
-- Sur **Railway** : le `Dockerfile` est également utilisé tel quel.
+- Sur **Railway** : guide complet dans [`RAILWAY.md`](RAILWAY.md) — build Dockerfile,
+  healthcheck `/healthz`, volume `/data` pour garder la session.
 
 Vérification de santé : `GET /healthz`
 
