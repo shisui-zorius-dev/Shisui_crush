@@ -790,15 +790,6 @@ case "logo": {
 break;
 
     
-    // 🏓 Ping — latence et uptime
-case 'ping': {
-    const debut = speed()
-    await sleep(1)
-    const ms = (speed() - debut).toFixed(3)
-    reply(`🏓 *Pong !*\n\n⚡ *Latence :* ${ms} ms\n⏱️ *Uptime :* ${clockString(process.uptime() * 1000)}`)
-}
-break;
-
     // 🔹 Owner case
 case 'owner': {
    let vcard = `BEGIN:VCARD\nVERSION:3.0\nFN:My Owner\nTEL;type=CELL;type=VOICE;waid=+25768740708:+25768740708\nEND:VCARD`
