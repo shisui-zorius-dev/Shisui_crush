@@ -5,7 +5,7 @@
  * Cloudflare Pages ne sert que des fichiers statiques : il héberge la page de
  * jumelage, pas le bot. Les appels `/api/*` sont renvoyés vers le serveur Node
  * (Render) par une réécriture `_redirects` (statut 200) : le navigateur reste
- * sur le domaine pages.dev, donc pas de CORS et le `?secret=` fonctionne.
+ * sur le domaine du site, donc pas de CORS et le `?secret=` fonctionne.
  *
  * Utilisation :
  *   npm run pages:build

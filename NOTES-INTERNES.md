@@ -117,7 +117,7 @@ propre texte.
 
 ## 2026-12-06 (6) — Pages servi depuis la racine du dépôt
 
-- Symptôme : `https://shisui-crash-v1.pages.dev/` → 404, alors que
+- Symptôme : l'ancienne URL du site → 404, alors que
   `/public/pairing` répond 200. Cloudflare déployait la racine du dépôt sans
   `index.html` racine.
 - `scripts/build-pages.mjs` écrit désormais AUSSI à la racine : `index.html`,

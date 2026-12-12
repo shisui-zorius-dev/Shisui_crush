@@ -3,7 +3,7 @@
  *
  * Cloudflare Pages ne sert que du statique : cette Function relaie les appels
  * `/api/*` et `/healthz` vers le serveur Node qui fait tourner le bot. Le
- * navigateur reste sur le domaine pages.dev, donc pas de CORS et le `?secret=`
+ * navigateur reste sur le domaine du site, donc pas de CORS et le `?secret=`
  * de la page continue de fonctionner.
  *
  * Cible : variable d'environnement `PAIR_API_ORIGIN`

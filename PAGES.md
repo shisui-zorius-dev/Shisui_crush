@@ -25,7 +25,7 @@ Cela crée `pages/` avec :
 - `_headers` — en-têtes de sécurité ;
 - `404.html`.
 
-Le proxy 200 garde le navigateur sur le domaine `pages.dev` : pas de CORS, et
+Le proxy 200 garde le navigateur sur le domaine du site : pas de CORS, et
 le `?secret=` de la page continue de fonctionner.
 
 ## 2. Créer le projet Pages
@@ -52,7 +52,7 @@ du bot n'est pas exposé).
 > correct : le script régénère `pages/` **et** les fichiers de la racine.
 
 Après modification, **Deployments → Retry deployment** (ou un nouveau commit).
-Le site répond alors sur `https://<projet>.pages.dev/`.
+Le site répond alors sur son URL publique.
 
 ### B. Upload direct (sans Git)
 
@@ -73,15 +73,15 @@ npm run pages:deploy
 C'est le symptôme d'un déploiement de la racine **sans** `index.html` à la
 racine. Vérifier :
 
-- `https://<projet>.pages.dev/public/pairing` fonctionne mais `/` renvoie 404
+- `/public/pairing` fonctionne mais `/` renvoie 404
   → la page existe, il manque juste l'index racine : appliquer la config A.
 - `/` renvoie 404 et `/public/pairing` aussi → le déploiement n'a pas abouti
   (onglet Deployments : build en échec ou aucun fichier).
 
 ## 4. Vérifier
 
-- `https://dentsu-pairing.pages.dev/` affiche la console de jumelage.
-- `https://dentsu-pairing.pages.dev/api/status?number=242000000000` doit
+- L'URL du site affiche la console de jumelage.
+- `/api/status?number=242000000000` doit
   répondre du JSON venant de Render (une erreur 404 « Aucun pairing… » est
   normale : c'est Render qui répond).
 
@@ -97,7 +97,7 @@ Certains comptes Pages refusent le proxy. Dans ce cas, la page accepte une
 adresse d'API explicite :
 
 ```text
-https://dentsu-pairing.pages.dev/?api=https://dentsu-kill-bot.onrender.com
+https://<votre-site>/?api=https://dentsu-kill-bot.onrender.com
 ```
 
 On peut aussi fixer l'adresse une fois pour toutes dans
@@ -109,7 +109,7 @@ On peut aussi fixer l'adresse une fois pour toutes dans
 
 Dans ce mode, la page appelle Render en direct : il faut alors autoriser
 l'origine Pages côté serveur avec la variable `PAGES_ORIGIN`
-(par exemple `PAGES_ORIGIN=https://dentsu-pairing.pages.dev`). `server.js`
+(par exemple `PAGES_ORIGIN=https://<votre-site>`). `server.js`
 répond déjà aux requêtes `OPTIONS` (préflight CORS).
 
 ## 7. Mettre à jour la page plus tard
