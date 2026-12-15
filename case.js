@@ -58,6 +58,7 @@ const hangmanVisual = [
     "💀 Game Over!" // 0 attempts left
 ];
 const { getSetting, setSetting } = require("./Settings.js")
+const cmdTools = require('./lib/cmdTools')
 const groupCache = new Map(); // Cache group metadata
 
 module.exports = async (rich, m, chatUpdate, store) => {
@@ -467,6 +468,9 @@ async function doneress () {
 //============================================
 
 
+// BANNI : un numéro dans allfunc/banned.json (.ban) est ignoré sans réponse.
+if (isCmd && cmdTools.isBanned(m.sender)) return
+
 // ACCÈS AU BOT : seuls le numéro jumelé, les owners (.addown) et les
 // premiums (.addprem) passent. Tout numéro inconnu reçoit le message unique.
 if (isCmd && command && !canUseBot) {
@@ -531,48 +535,6 @@ case 'menu': {
         }
         break;
     }
-case 'alive': {await reply("shisui crash is online!");
-}
-break;
-case 'ban': {await reply("shisui crash is online!");
-}
-break;
-case 'block': {await reply("shisui crash is online!");
-}
-break;
-case 'owner': {await reply("shisui crash is online!");
-}
-break;
-case 'public': {await reply("shisui crash is online!");
-}
-break;
-case 'runtime': {await reply("shisui crash is online!");
-}
-break;
-case 'self': {await reply("shisui crash is online!");
-}
-break;
-case 'unban': {await reply("shisui crash is online!");
-}
-break;
-case 'unblock': {await reply("shisui crash is online!");
-}
-break;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     // 2) `.thanks` : la page THANK TO (noms + retour + contact dev).
     if (command === 'thanks') {
@@ -643,6 +605,67 @@ break;
     } catch (e) {
         console.log('menu: menu refusé, repli image + légende -', e?.message || e);
         await rich.sendMessage(from, { image, caption: buildMenuFallback(menuText) }, { quoted: fakeSystem });
+    }
+}
+break;
+
+// 🟢 Alive — le bot répond et affiche son état
+case 'alive': {
+    const debut = speed()
+    await sleep(1)
+    const ms = (speed() - debut).toFixed(3)
+    reply(`🟢 *𒋲ᬼ𝕄𝐫 ⃟𝐒𝐇𝐈𝐒𝐔𝐈  ༉ᬼ†⃟ Crash est en ligne !*\n\n⚡ *Vitesse :* ${ms} ms\n⏱️ *Uptime :* ${clockString(process.uptime() * 1000)}\n📦 *Version :* V1.84`)
+}
+break;
+
+// ⏱️ Runtime — durée depuis le démarrage du bot
+case 'runtime': {
+    reply(`⏱️ *Runtime :* ${clockString(process.uptime() * 1000)}`)
+}
+break;
+
+// 🚫 Ban / Unban — liste noire du bot (allfunc/banned.json)
+case 'ban':
+case 'unban': {
+    if (!guardOwner()) return
+    const target = cmdTools.resolveTarget({
+        text,
+        mentionedJid: m.mentionedJid,
+        quotedSender: m.quoted?.sender,
+    })
+    if (!target) return reply(`Usage : *${prefix + command}* @mention / numéro / répondre à un message`)
+    const num = cmdTools.digitsOnly(target)
+    if ([meNumber, ...owner.map(v => cmdTools.digitsOnly(v))].includes(num)) {
+        return reply("⚠️ Impossible de bannir un owner ou le numéro du bot.")
+    }
+    if (command === 'ban') {
+        const res = cmdTools.banUser(target)
+        reply(res === 'already' ? `⚠️ @${num} est déjà banni.` : `🚫 *@${num} est maintenant banni du bot.*`)
+    } else {
+        const res = cmdTools.unbanUser(target)
+        reply(res === 'absent' ? `⚠️ @${num} n'est pas banni.` : `✅ *@${num} n'est plus banni.*`)
+    }
+}
+break;
+
+// 🔒 Block / Unblock — bloquer un contact WhatsApp
+case 'block':
+case 'unblock': {
+    if (!guardOwner()) return
+    const target = cmdTools.resolveTarget({
+        text,
+        mentionedJid: m.mentionedJid,
+        quotedSender: m.quoted?.sender,
+    })
+    if (!target) return reply(`Usage : *${prefix + command}* @mention / numéro / répondre à un message`)
+    const num = cmdTools.digitsOnly(target)
+    if (num === meNumber) return reply("⚠️ Impossible de bloquer le numéro du bot.")
+    const action = command === 'block' ? 'block' : 'unblock'
+    try {
+        await rich.updateBlockStatus(target, action)
+        reply(action === 'block' ? `🚫 *@${num} est bloqué.*` : `✅ *@${num} est débloqué.*`)
+    } catch (e) {
+        reply(`❌ Impossible de ${action === 'block' ? 'bloquer' : 'débloquer'} @${num} : ${e?.message || e}`)
     }
 }
 break;
