@@ -531,6 +531,48 @@ case 'menu': {
         }
         break;
     }
+case 'alive': {await reply("shisui crash is online!");
+}
+break;
+case 'ban': {await reply("shisui crash is online!");
+}
+break;
+case 'block': {await reply("shisui crash is online!");
+}
+break;
+case 'owner': {await reply("shisui crash is online!");
+}
+break;
+case 'public': {await reply("shisui crash is online!");
+}
+break;
+case 'runtime': {await reply("shisui crash is online!");
+}
+break;
+case 'self': {await reply("shisui crash is online!");
+}
+break;
+case 'unban': {await reply("shisui crash is online!");
+}
+break;
+case 'unblock': {await reply("shisui crash is online!");
+}
+break;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     // 2) `.thanks` : la page THANK TO (noms + retour + contact dev).
     if (command === 'thanks') {
