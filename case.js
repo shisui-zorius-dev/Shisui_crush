@@ -739,17 +739,24 @@ break;
 case 'addown':
 case 'addprem': {
     if (!guardOwner()) return
-    const user = m.mentionedJid[0] || m.quoted?.sender || text.replace(/[^0-9]/g, '') + '@s.whatsapp.net';
+    const target = cmdTools.resolveTarget({
+        text,
+        mentionedJid: m.mentionedJid,
+        quotedSender: m.quoted?.sender,
+    })
+    if (!target) return reply(`Usage : *${prefix + command}* @mention / numéro / répondre à un message`)
     // .addown alimente owner.json, .addprem alimente premium.json : deux droits distincts.
     const file = command === 'addown' ? './allfunc/owner.json' : './allfunc/premium.json';
-    const sudo = JSON.parse(fs.readFileSync(file));
-    const num = user.replace('@s.whatsapp.net', '');
-    if (!sudo.includes(num)) {
-        sudo.push(num);
-        fs.writeFileSync(file, JSON.stringify(sudo, null, 2));
-        reply(`*✅ @${num} was added to the ${command === 'addown' ? 'owner' : 'premium'} list!*`);
+    const num = cmdTools.digitsOnly(target);
+    const sudo = cmdTools.readJson(file, []);
+    const list = Array.isArray(sudo) ? sudo.map(v => cmdTools.digitsOnly(v)).filter(Boolean) : [];
+    const label = command === 'addown' ? 'owner' : 'premium';
+    if (!list.includes(num)) {
+        list.push(num);
+        cmdTools.writeJson(file, list);
+        reply(`*✅ @${num} was added to the ${label} list!*`);
     } else {
-        reply(`⚠️ @${num} is already in the list!`);
+        reply(`⚠️ @${num} is already in the ${label} list!`);
     }
 }
 break;
@@ -757,13 +764,22 @@ break;
 case 'delown':
 case 'delprem': {
     if (!guardOwner()) return
-    const user = m.mentionedJid[0] || m.quoted?.sender || text.replace(/[^0-9]/g, '') + '@s.whatsapp.net';
+    const target = cmdTools.resolveTarget({
+        text,
+        mentionedJid: m.mentionedJid,
+        quotedSender: m.quoted?.sender,
+    })
+    if (!target) return reply(`Usage : *${prefix + command}* @mention / numéro / répondre à un message`)
     const file = command === 'delown' ? './allfunc/owner.json' : './allfunc/premium.json';
-    let sudo = JSON.parse(fs.readFileSync(file));
-    const num = user.replace('@s.whatsapp.net', '');
-    sudo = sudo.filter(v => v !== num);
-    fs.writeFileSync(file, JSON.stringify(sudo, null, 2));
-    reply(`*✅ @${num} was removed from the ${command === 'delown' ? 'owner' : 'premium'} list!*`);
+    const num = cmdTools.digitsOnly(target);
+    const sudo = cmdTools.readJson(file, []);
+    const list = Array.isArray(sudo) ? sudo.map(v => cmdTools.digitsOnly(v)).filter(Boolean) : [];
+    const label = command === 'delown' ? 'owner' : 'premium';
+    if (!list.includes(num)) {
+        return reply(`⚠️ @${num} is not in the ${label} list.`);
+    }
+    cmdTools.writeJson(file, list.filter(v => v !== num));
+    reply(`*✅ @${num} was removed from the ${label} list!*`);
 }
 break;
 
