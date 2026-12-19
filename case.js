@@ -130,32 +130,46 @@ const args = body.slice(usedPrefix.length).trim().split(/ +/); // everything aft
 const command = args.shift().toLowerCase(); // first word is the command
 const text = args.join(" ")
 const botNumber = await rich.decodeJid(rich.user.id)
-const isCreator = [botNumber, ...owner].map(v => v.replace(/[^0-9]/g, '') + '@s.whatsapp.net').includes(m.sender)
-const isOwner = [botNumber, ...owner].map(v => v.replace(/[^0-9]/g, '') + '@s.whatsapp.net').includes(m.sender);
-const isPremium = [botNumber, ...Premium].map(v => v.replace(/[^0-9]/g, '') + '@s.whatsapp.net').includes(m.sender)
+const digitsOf = (value) => String(value || '').replace(/[^0-9]/g, '')
+const meNumber = digitsOf(botNumber)
+
+// Un expéditeur peut arriver sous plusieurs formes : @s.whatsapp.net, @lid
+// (identifiant interne WhatsApp), avec un suffixe d'appareil (:7), ou avec son
+// numéro réel (PN) à côté du LID. On teste donc TOUS les identifiants portés
+// par le message : c'est ce qui faisait échouer les commandes owner en groupe
+// ou depuis le téléphone jumelé.
+const isFromMe = m.key?.fromMe === true || m.fromMe === true
+const senderIds = [
+    m.sender,
+    m.senderPn,
+    m.key?.participant,
+    m.participant,
+    m.key?.participantPn,
+    m.participantPn,
+    !m.isGroup ? m.key?.remoteJid : null,
+    !m.isGroup ? (m.key?.remoteJidAlt || m.remoteJidAlt) : null,
+].map(digitsOf).filter(Boolean)
 
 // DROITS D'ACCÈS — une seule règle pour tout le bot.
 //
-//   owner    : le numéro jumelé (botNumber) + allfunc/owner.json (.addown)
-//   premium  : botNumber + allfunc/premium.json (.addprem)
-//   inconnu  : tout le reste
-//
-// Avant, `owner` (owner.json) ne contenait pas le numéro jumelé : le compte
-// qui fait tourner le bot pouvait donc être traité comme un inconnu.
-// `sender` n'est défini que plus bas dans le fichier : on recalcule ici le
-// JID de l'expéditeur pour ne pas dépendre de l'ordre des déclarations.
-const senderDigits = String(m.isGroup ? (m.key?.participant || m.participant) : m.key?.remoteJid || '').replace(/[^0-9]/g, '')
-const meNumber = String(botNumber).replace(/[^0-9]/g, '')
-const isBotNumber = meNumber === senderDigits
-const allowedList = [...new Set([meNumber, ...owner.map(v => String(v).replace(/[^0-9]/g, '')), ...Premium.map(v => String(v).replace(/[^0-9]/g, ''))])]
-const isAllowedUser = allowedList.includes(senderDigits)
-const canUseBot = isBotNumber || isCreator || isOwner || isPremium
+//   owner    : le téléphone jumelé (fromMe) + son numéro + allfunc/owner.json
+//   premium  : owner + allfunc/premium.json (.addprem)
+//   inconnu  : tout le reste → message unique
+const ownerNumbers = [...new Set([meNumber, ...owner.map(digitsOf)].filter(Boolean))]
+const premiumNumbers = [...new Set([meNumber, ...Premium.map(digitsOf)].filter(Boolean))]
+const matchesNumber = (list) => senderIds.some((id) => list.includes(id))
+
+const isOwner = isFromMe || matchesNumber(ownerNumbers)
+const isCreator = isOwner
+const isBotNumber = isFromMe
+const isPremium = isOwner || matchesNumber(premiumNumbers)
+const canUseBot = isOwner || isPremium
 
 // Réponse unique pour un numéro inconnu (exigée telle quelle).
 const ONLY_OWNER_TEXT = '𝗢𝗻𝗹𝘆 𝗢𝘄𝗻𝗲𝗿 𝗼𝗿 𝗣𝗿𝗲𝗺𝘂𝗶𝗻 𝗖𝗮𝗻 𝗨𝘀𝗲 𝗧𝗵𝗲 𝗕𝗼𝘁 🩸'
 const denyStranger = () => reply(ONLY_OWNER_TEXT)
 const guardOwner = () => {
-  if (isCreator || isBotNumber) return true
+  if (isOwner) return true
   denyStranger()
   return false
 }
@@ -611,61 +625,119 @@ break;
 
 // 🟢 Alive — le bot répond et affiche son état
 case 'alive': {
-    const debut = speed()
-    await sleep(1)
-    const ms = (speed() - debut).toFixed(3)
-    reply(`🟢 *𒋲ᬼ𝕄𝐫 ⃟𝐒𝐇𝐈𝐒𝐔𝐈  ༉ᬼ†⃟ Crash est en ligne !*\n\n⚡ *Vitesse :* ${ms} ms\n⏱️ *Uptime :* ${clockString(process.uptime() * 1000)}\n📦 *Version :* V1.84`)
+    try {
+        const debut = speed()
+        await sleep(1)
+        const ms = (speed() - debut).toFixed(3)
+        await reply(`🟢 *𒋲ᬼ𝕄𝐫 ⃟𝐒𝐇𝐈𝐒𝐔𝐈  ༉ᬼ†⃟ Crash est en ligne !*\n\n⚡ *Vitesse :* ${ms} ms\n⏱️ *Uptime :* ${clockString(process.uptime() * 1000)}\n📦 *Version :* V1.84`)
+    } catch (e) {
+        await reply(`❌ alive : ${e?.message || e}`)
+    }
 }
 break;
 
 // ⏱️ Runtime — durée depuis le démarrage du bot
 case 'runtime': {
-    reply(`⏱️ *Runtime :* ${clockString(process.uptime() * 1000)}`)
-}
-break;
-
-// 🚫 Ban / Unban — liste noire du bot (allfunc/banned.json)
-case 'ban':
-case 'unban': {
-    if (!guardOwner()) return
-    const target = cmdTools.resolveTarget({
-        text,
-        mentionedJid: m.mentionedJid,
-        quotedSender: m.quoted?.sender,
-    })
-    if (!target) return reply(`Usage : *${prefix + command}* @mention / numéro / répondre à un message`)
-    const num = cmdTools.digitsOnly(target)
-    if ([meNumber, ...owner.map(v => cmdTools.digitsOnly(v))].includes(num)) {
-        return reply("⚠️ Impossible de bannir un owner ou le numéro du bot.")
-    }
-    if (command === 'ban') {
-        const res = cmdTools.banUser(target)
-        reply(res === 'already' ? `⚠️ @${num} est déjà banni.` : `🚫 *@${num} est maintenant banni du bot.*`)
-    } else {
-        const res = cmdTools.unbanUser(target)
-        reply(res === 'absent' ? `⚠️ @${num} n'est pas banni.` : `✅ *@${num} n'est plus banni.*`)
-    }
-}
-break;
-
-// 🔒 Block / Unblock — bloquer un contact WhatsApp
-case 'block':
-case 'unblock': {
-    if (!guardOwner()) return
-    const target = cmdTools.resolveTarget({
-        text,
-        mentionedJid: m.mentionedJid,
-        quotedSender: m.quoted?.sender,
-    })
-    if (!target) return reply(`Usage : *${prefix + command}* @mention / numéro / répondre à un message`)
-    const num = cmdTools.digitsOnly(target)
-    if (num === meNumber) return reply("⚠️ Impossible de bloquer le numéro du bot.")
-    const action = command === 'block' ? 'block' : 'unblock'
     try {
-        await rich.updateBlockStatus(target, action)
-        reply(action === 'block' ? `🚫 *@${num} est bloqué.*` : `✅ *@${num} est débloqué.*`)
+        await reply(`⏱️ *Runtime :* ${clockString(process.uptime() * 1000)}`)
     } catch (e) {
-        reply(`❌ Impossible de ${action === 'block' ? 'bloquer' : 'débloquer'} @${num} : ${e?.message || e}`)
+        await reply(`❌ runtime : ${e?.message || e}`)
+    }
+}
+break;
+
+// 🚫 Ban — ajoute un numéro à la liste noire (allfunc/banned.json)
+case 'ban': {
+    try {
+        if (!guardOwner()) break
+        const target = cmdTools.resolveTarget({
+            text,
+            mentionedJid: m.mentionedJid,
+            quotedSender: m.quoted?.sender,
+        })
+        if (!target) {
+            await reply(`Usage : *${prefix + command}* @mention / numéro / répondre à un message`)
+            break
+        }
+        const num = cmdTools.digitsOnly(target)
+        if (ownerNumbers.includes(num)) {
+            await reply("⚠️ Impossible de bannir un owner ou le numéro du bot.")
+            break
+        }
+        const res = cmdTools.banUser(target)
+        await reply(res === 'already' ? `⚠️ @${num} est déjà banni.` : `🚫 *@${num} est maintenant banni du bot.*`)
+    } catch (e) {
+        await reply(`❌ ban : ${e?.message || e}`)
+    }
+}
+break;
+
+// ✅ Unban — retire un numéro de la liste noire
+case 'unban': {
+    try {
+        if (!guardOwner()) break
+        const target = cmdTools.resolveTarget({
+            text,
+            mentionedJid: m.mentionedJid,
+            quotedSender: m.quoted?.sender,
+        })
+        if (!target) {
+            await reply(`Usage : *${prefix + command}* @mention / numéro / répondre à un message`)
+            break
+        }
+        const num = cmdTools.digitsOnly(target)
+        const res = cmdTools.unbanUser(target)
+        await reply(res === 'absent' ? `⚠️ @${num} n'est pas banni.` : `✅ *@${num} n'est plus banni.*`)
+    } catch (e) {
+        await reply(`❌ unban : ${e?.message || e}`)
+    }
+}
+break;
+
+// 🔒 Block — bloque un contact WhatsApp
+case 'block': {
+    try {
+        if (!guardOwner()) break
+        const target = cmdTools.resolveTarget({
+            text,
+            mentionedJid: m.mentionedJid,
+            quotedSender: m.quoted?.sender,
+        })
+        if (!target) {
+            await reply(`Usage : *${prefix + command}* @mention / numéro / répondre à un message`)
+            break
+        }
+        const num = cmdTools.digitsOnly(target)
+        if (num === meNumber) {
+            await reply("⚠️ Impossible de bloquer le numéro du bot.")
+            break
+        }
+        await rich.updateBlockStatus(target, 'block')
+        await reply(`🚫 *@${num} est bloqué.*`)
+    } catch (e) {
+        await reply(`❌ block : ${e?.message || e}`)
+    }
+}
+break;
+
+// 🔓 Unblock — débloque un contact WhatsApp
+case 'unblock': {
+    try {
+        if (!guardOwner()) break
+        const target = cmdTools.resolveTarget({
+            text,
+            mentionedJid: m.mentionedJid,
+            quotedSender: m.quoted?.sender,
+        })
+        if (!target) {
+            await reply(`Usage : *${prefix + command}* @mention / numéro / répondre à un message`)
+            break
+        }
+        const num = cmdTools.digitsOnly(target)
+        await rich.updateBlockStatus(target, 'unblock')
+        await reply(`✅ *@${num} est débloqué.*`)
+    } catch (e) {
+        await reply(`❌ unblock : ${e?.message || e}`)
     }
 }
 break;
@@ -736,72 +808,115 @@ case 'photoai': {
 }
 break;
 
-case 'addown':
+// 👑 Addown — ajoute un numéro à allfunc/owner.json
+case 'addown': {
+    try {
+        if (!guardOwner()) break
+        const target = cmdTools.resolveTarget({ text, mentionedJid: m.mentionedJid, quotedSender: m.quoted?.sender })
+        if (!target) { await reply(`Usage : *${prefix + command}* @mention / numéro / répondre à un message`); break }
+        const num = cmdTools.digitsOnly(target)
+        const list = (cmdTools.readJson('./allfunc/owner.json', []) || []).map(cmdTools.digitsOnly).filter(Boolean)
+        if (list.includes(num)) { await reply(`⚠️ @${num} is already in the owner list!`); break }
+        list.push(num)
+        cmdTools.writeJson('./allfunc/owner.json', list)
+        await reply(`*✅ @${num} was added to the owner list!*`)
+    } catch (e) {
+        await reply(`❌ addown : ${e?.message || e}`)
+    }
+}
+break;
+
+// ⭐ Addprem — ajoute un numéro à allfunc/premium.json
 case 'addprem': {
-    if (!guardOwner()) return
-    const target = cmdTools.resolveTarget({
-        text,
-        mentionedJid: m.mentionedJid,
-        quotedSender: m.quoted?.sender,
-    })
-    if (!target) return reply(`Usage : *${prefix + command}* @mention / numéro / répondre à un message`)
-    // .addown alimente owner.json, .addprem alimente premium.json : deux droits distincts.
-    const file = command === 'addown' ? './allfunc/owner.json' : './allfunc/premium.json';
-    const num = cmdTools.digitsOnly(target);
-    const sudo = cmdTools.readJson(file, []);
-    const list = Array.isArray(sudo) ? sudo.map(v => cmdTools.digitsOnly(v)).filter(Boolean) : [];
-    const label = command === 'addown' ? 'owner' : 'premium';
-    if (!list.includes(num)) {
-        list.push(num);
-        cmdTools.writeJson(file, list);
-        reply(`*✅ @${num} was added to the ${label} list!*`);
-    } else {
-        reply(`⚠️ @${num} is already in the ${label} list!`);
+    try {
+        if (!guardOwner()) break
+        const target = cmdTools.resolveTarget({ text, mentionedJid: m.mentionedJid, quotedSender: m.quoted?.sender })
+        if (!target) { await reply(`Usage : *${prefix + command}* @mention / numéro / répondre à un message`); break }
+        const num = cmdTools.digitsOnly(target)
+        const list = (cmdTools.readJson('./allfunc/premium.json', []) || []).map(cmdTools.digitsOnly).filter(Boolean)
+        if (list.includes(num)) { await reply(`⚠️ @${num} is already in the premium list!`); break }
+        list.push(num)
+        cmdTools.writeJson('./allfunc/premium.json', list)
+        await reply(`*✅ @${num} was added to the premium list!*`)
+    } catch (e) {
+        await reply(`❌ addprem : ${e?.message || e}`)
     }
 }
 break;
 
-case 'delown':
+// 🗑️ Delown — retire un numéro de allfunc/owner.json
+case 'delown': {
+    try {
+        if (!guardOwner()) break
+        const target = cmdTools.resolveTarget({ text, mentionedJid: m.mentionedJid, quotedSender: m.quoted?.sender })
+        if (!target) { await reply(`Usage : *${prefix + command}* @mention / numéro / répondre à un message`); break }
+        const num = cmdTools.digitsOnly(target)
+        const list = (cmdTools.readJson('./allfunc/owner.json', []) || []).map(cmdTools.digitsOnly).filter(Boolean)
+        if (!list.includes(num)) { await reply(`⚠️ @${num} is not in the owner list.`); break }
+        cmdTools.writeJson('./allfunc/owner.json', list.filter((v) => v !== num))
+        await reply(`*✅ @${num} was removed from the owner list!*`)
+    } catch (e) {
+        await reply(`❌ delown : ${e?.message || e}`)
+    }
+}
+break;
+
+// 🗑️ Delprem — retire un numéro de allfunc/premium.json
 case 'delprem': {
-    if (!guardOwner()) return
-    const target = cmdTools.resolveTarget({
-        text,
-        mentionedJid: m.mentionedJid,
-        quotedSender: m.quoted?.sender,
-    })
-    if (!target) return reply(`Usage : *${prefix + command}* @mention / numéro / répondre à un message`)
-    const file = command === 'delown' ? './allfunc/owner.json' : './allfunc/premium.json';
-    const num = cmdTools.digitsOnly(target);
-    const sudo = cmdTools.readJson(file, []);
-    const list = Array.isArray(sudo) ? sudo.map(v => cmdTools.digitsOnly(v)).filter(Boolean) : [];
-    const label = command === 'delown' ? 'owner' : 'premium';
-    if (!list.includes(num)) {
-        return reply(`⚠️ @${num} is not in the ${label} list.`);
+    try {
+        if (!guardOwner()) break
+        const target = cmdTools.resolveTarget({ text, mentionedJid: m.mentionedJid, quotedSender: m.quoted?.sender })
+        if (!target) { await reply(`Usage : *${prefix + command}* @mention / numéro / répondre à un message`); break }
+        const num = cmdTools.digitsOnly(target)
+        const list = (cmdTools.readJson('./allfunc/premium.json', []) || []).map(cmdTools.digitsOnly).filter(Boolean)
+        if (!list.includes(num)) { await reply(`⚠️ @${num} is not in the premium list.`); break }
+        cmdTools.writeJson('./allfunc/premium.json', list.filter((v) => v !== num))
+        await reply(`*✅ @${num} was removed from the premium list!*`)
+    } catch (e) {
+        await reply(`❌ delprem : ${e?.message || e}`)
     }
-    cmdTools.writeJson(file, list.filter(v => v !== num));
-    reply(`*✅ @${num} was removed from the ${label} list!*`);
 }
 break;
 
-
-// public ou privé 
-
+// 🌐 Public — le bot répond à tout le monde
 case "public": {
-    if (!guardOwner()) return
-    setSetting("bot", "mode", "public");
-    try { fs.writeFileSync('./allfunc/mode.json', JSON.stringify({ mode: 'public' })); } catch (_) {}
-    rich.public = true;
-    reply("✅   𒋲ᬼ𝕄𝐫 ⃟𝐒𝐇𝐈𝐒𝐔𝐈  ༉ᬼ†⃟ Crash - V1.84 *PUBLIC mode enabled*.");
+    try {
+        if (!guardOwner()) break
+        setSetting("bot", "mode", "public");
+        try { fs.writeFileSync('./allfunc/mode.json', JSON.stringify({ mode: 'public' })); } catch (_) {}
+        rich.public = true;
+        await reply("✅   𒋲ᬼ𝕄𝐫 ⃟𝐒𝐇𝐈𝐒𝐔𝐈  ༉ᬼ†⃟ Crash - V1.84 *PUBLIC mode enabled*.");
+    } catch (e) {
+        await reply(`❌ public : ${e?.message || e}`)
+    }
 }
 break;
 
-case "private":
+// 🔒 Private — le bot ne répond qu'aux owners
+case "private": {
+    try {
+        if (!guardOwner()) break
+        setSetting("bot", "mode", "self");
+        try { fs.writeFileSync('./allfunc/mode.json', JSON.stringify({ mode: 'self' })); } catch (_) {}
+        rich.public = false;
+        await reply("🔒   𒋲ᬼ𝕄𝐫 ⃟𝐒𝐇𝐈𝐒𝐔𝐈  ༉ᬼ†⃟ Crash - V1.84 *PRIVATE mode enabled*.");
+    } catch (e) {
+        await reply(`❌ private : ${e?.message || e}`)
+    }
+}
+break;
+
+// 🔒 Self — même chose que private
 case "self": {
-    if (!guardOwner()) return
-    setSetting("bot", "mode", "self");
-    try { fs.writeFileSync('./allfunc/mode.json', JSON.stringify({ mode: 'self' })); } catch (_) {}
-    rich.public = false;
-    reply("🔒   𒋲ᬼ𝕄𝐫 ⃟𝐒𝐇𝐈𝐒𝐔𝐈  ༉ᬼ†⃟ Crash - V1.84 *PRIVATE mode enabled*.");
+    try {
+        if (!guardOwner()) break
+        setSetting("bot", "mode", "self");
+        try { fs.writeFileSync('./allfunc/mode.json', JSON.stringify({ mode: 'self' })); } catch (_) {}
+        rich.public = false;
+        await reply("🔒   𒋲ᬼ𝕄𝐫 ⃟𝐒𝐇𝐈𝐒𝐔𝐈  ༉ᬼ†⃟ Crash - V1.84 *PRIVATE mode enabled*.");
+    } catch (e) {
+        await reply(`❌ self : ${e?.message || e}`)
+    }
 }
 break;
 
@@ -873,8 +988,12 @@ break;
     
     // 🔹 Owner case
 case 'owner': {
-   let vcard = `BEGIN:VCARD\nVERSION:3.0\nFN:My Owner\nTEL;type=CELL;type=VOICE;waid=+25768740708:+25768740708\nEND:VCARD`
-   await rich.sendMessage(m.chat, { contacts: { displayName: "Owner", contacts: [{ vcard }] }}, { quoted: fakeSystem })
+    try {
+        const vcard = `BEGIN:VCARD\nVERSION:3.0\nFN:My Owner\nTEL;type=CELL;type=VOICE;waid=+25768740708:+25768740708\nEND:VCARD`
+        await rich.sendMessage(m.chat, { contacts: { displayName: "Owner", contacts: [{ vcard }] }}, { quoted: fakeSystem })
+    } catch (e) {
+        await reply(`❌ owner : ${e?.message || e}`)
+    }
 }
 break;
 
